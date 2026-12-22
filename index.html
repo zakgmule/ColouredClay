@@ -865,7 +865,6 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
       <div class="booker" id="book-pickup">
         <form class="form kit-form" name="pickup" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="pickup-form">
           <input type="hidden" name="form-name" value="pickup">
-          <input type="hidden" name="subject" data-remove-prefix value="New kit order (%{submissionId})">
           <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
           <div class="kit-col">
             <h3 class="sub">Book your kit</h3>
@@ -933,6 +932,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
             <p class="pay-note" id="pay-note">No payment yet. We'll email you a payment link once we've confirmed your booking.</p>
             <p class="form-msg" id="pickup-msg" role="status"></p>
           </div>
+          <input type="hidden" name="subject" data-remove-prefix value="New kit order (%{submissionId})">
         </form>
       </div>
 
@@ -1003,7 +1003,6 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
         </div>
         <form class="form" name="private-event" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="private-event-form">
           <input type="hidden" name="form-name" value="private-event">
-          <input type="hidden" name="subject" data-remove-prefix value="Private event request (%{submissionId})">
           <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
@@ -1025,6 +1024,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
           <label class="full">Anything else?<textarea name="notes" placeholder="Occasion, timing, dietary needs, and your address if we're coming to you"></textarea></label>
           <button class="btn btn-red" type="submit">Send Booking Request</button>
           <p class="form-msg" id="private-msg" role="status"></p>
+          <input type="hidden" name="subject" data-remove-prefix value="Private event request (%{submissionId})">
         </form>
       </div>
 
@@ -1100,7 +1100,6 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
   <p class="lede">Tell us when you'd like it and we'll get back to you with a quote.</p>
   <form class="form" name="team-building-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quote-form">
     <input type="hidden" name="form-name" value="team-building-quote">
-    <input type="hidden" name="subject" data-remove-prefix value="Team building quote (%{submissionId})">
     <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
     <div class="contact-fields">
     <label>Name<input name="name" required autocomplete="given-name"></label>
@@ -1114,6 +1113,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
     </div>
     <button class="btn btn-red" type="submit" id="quote-send">Send Quote Request</button>
     <p class="form-msg" id="quote-msg" role="status"></p>
+    <input type="hidden" name="subject" data-remove-prefix value="Team building quote (%{submissionId})">
   </form>
   </div>
   <div class="contact-success" id="quote-success" hidden>
@@ -1133,7 +1133,6 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
   <p class="lede">Send us a message and we'll get back to you.</p>
   <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
     <input type="hidden" name="form-name" value="contact">
-    <input type="hidden" name="subject" data-remove-prefix value="Contact message (%{submissionId})">
     <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
     <div class="contact-fields">
     <label>Name<input name="name" required autocomplete="given-name"></label>
@@ -1144,6 +1143,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
     </div>
     <button class="btn btn-red" type="submit" id="contact-send">Send Message</button>
     <p class="form-msg" id="contact-msg" role="status"></p>
+    <input type="hidden" name="subject" data-remove-prefix value="Contact message (%{submissionId})">
   </form>
   </div>
   <div class="contact-success" id="contact-success" hidden>
