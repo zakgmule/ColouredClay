@@ -865,6 +865,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
       <div class="booker" id="book-pickup">
         <form class="form kit-form" name="pickup" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="pickup-form">
           <input type="hidden" name="form-name" value="pickup">
+          <input type="hidden" name="subject" data-remove-prefix value="New kit order (%{submissionId})">
           <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
           <div class="kit-col">
             <h3 class="sub">Book your kit</h3>
@@ -1002,6 +1003,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
         </div>
         <form class="form" name="private-event" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="private-event-form">
           <input type="hidden" name="form-name" value="private-event">
+          <input type="hidden" name="subject" data-remove-prefix value="Private event request (%{submissionId})">
           <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
           <label>Name<input name="name" required autocomplete="name"></label>
           <label>Phone<input name="phone" type="tel" required autocomplete="tel"></label>
@@ -1098,6 +1100,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
   <p class="lede">Tell us when you'd like it and we'll get back to you with a quote.</p>
   <form class="form" name="team-building-quote" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="quote-form">
     <input type="hidden" name="form-name" value="team-building-quote">
+    <input type="hidden" name="subject" data-remove-prefix value="Team building quote (%{submissionId})">
     <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
     <div class="contact-fields">
     <label>Name<input name="name" required autocomplete="given-name"></label>
@@ -1130,6 +1133,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
   <p class="lede">Send us a message and we'll get back to you.</p>
   <form class="form" name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
     <input type="hidden" name="form-name" value="contact">
+    <input type="hidden" name="subject" data-remove-prefix value="Contact message (%{submissionId})">
     <p class="hp"><label>Leave this empty <input name="bot-field"></label></p>
     <div class="contact-fields">
     <label>Name<input name="name" required autocomplete="given-name"></label>
@@ -1496,7 +1500,7 @@ document.querySelectorAll('[data-venue]').forEach(function(b){
 
 /* If online sending isn't available, offer the booking as a ready-made email */
 function sendFallback(f,m,subject){
-  var lines=[],skip={'form-name':1,'bot-field':1};
+  var lines=[],skip={'form-name':1,'bot-field':1,'subject':1};
   new FormData(f).forEach(function(v,k){if(!skip[k]&&String(v).trim())lines.push(k.replace(/-/g,' ').replace(/^./,function(c){return c.toUpperCase();})+': '+v);});
   var href='mailto:colouredclaymt@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
   m.innerHTML='';
@@ -1548,6 +1552,8 @@ function hook(formId,msgId,ok,subject){
     if(!$('f-slot').value){m.textContent='Please choose a '+(f.elements.delivery.value==='Delivery'?'delivery':'pick up')+' time.';scrollToCenter($('time-pick'));return;}
     if(k<1){m.textContent='Please tap at least one ceramic piece above.';scrollToCenter($('kit-thumbs'));return;}
     if(nCols<1||nCols>10*k){m.textContent=nCols<1?'Please choose at least one colour. Tap them above.':'You can choose up to '+(10*k)+' colours for '+k+(k>1?' kits':' kit')+' ('+nCols+' chosen).';scrollToCenter($('kit-colours'));return;}
+    /* Unique email subject per order, so Gmail doesn't group them. Netlify fills in the ID */
+    f.elements.subject.value='New kit order: '+(f.elements.name.value.trim()+' '+f.elements.surname.value.trim()).trim()+' (%{submissionId})';
     var body=new URLSearchParams(new FormData(f)).toString();
     if(!CHECKOUT.enabled){
       btn.disabled=true;btn.textContent='Sending...';m.textContent='';
