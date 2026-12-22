@@ -1,2 +1,6 @@
 # Send visitors on the old Netlify address to the custom domain
 https://colouredclayfinal.netlify.app/*  https://colouredclaymt.com/:splat  301!
+
+# Black Friday 2026 is over: send its old page to the homepage
+/black-friday.html  /  301!
+/black-friday       /  301!
