@@ -932,6 +932,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
             <p class="pay-note" id="pay-note">No payment yet. We'll email you a payment link once we've confirmed your booking.</p>
             <p class="form-msg" id="pickup-msg" role="status"></p>
           </div>
+          <input type="hidden" name="subject" data-remove-prefix value="New kit order (%{submissionId})">
         </form>
       </div>
 
@@ -1023,6 +1024,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
           <label class="full">Anything else?<textarea name="notes" placeholder="Occasion, timing, dietary needs, and your address if we're coming to you"></textarea></label>
           <button class="btn btn-red" type="submit">Send Booking Request</button>
           <p class="form-msg" id="private-msg" role="status"></p>
+          <input type="hidden" name="subject" data-remove-prefix value="Private event request (%{submissionId})">
         </form>
       </div>
 
@@ -1111,6 +1113,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
     </div>
     <button class="btn btn-red" type="submit" id="quote-send">Send Quote Request</button>
     <p class="form-msg" id="quote-msg" role="status"></p>
+    <input type="hidden" name="subject" data-remove-prefix value="Team building quote (%{submissionId})">
   </form>
   </div>
   <div class="contact-success" id="quote-success" hidden>
@@ -1140,6 +1143,7 @@ if(CHRISTMAS_BANNER)document.documentElement.classList.add('xmas-on','banner-on'
     </div>
     <button class="btn btn-red" type="submit" id="contact-send">Send Message</button>
     <p class="form-msg" id="contact-msg" role="status"></p>
+    <input type="hidden" name="subject" data-remove-prefix value="Contact message (%{submissionId})">
   </form>
   </div>
   <div class="contact-success" id="contact-success" hidden>
@@ -1496,7 +1500,7 @@ document.querySelectorAll('[data-venue]').forEach(function(b){
 
 /* If online sending isn't available, offer the booking as a ready-made email */
 function sendFallback(f,m,subject){
-  var lines=[],skip={'form-name':1,'bot-field':1};
+  var lines=[],skip={'form-name':1,'bot-field':1,'subject':1};
   new FormData(f).forEach(function(v,k){if(!skip[k]&&String(v).trim())lines.push(k.replace(/-/g,' ').replace(/^./,function(c){return c.toUpperCase();})+': '+v);});
   var href='mailto:colouredclaymt@gmail.com?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(lines.join('\n'));
   m.innerHTML='';
@@ -1548,6 +1552,8 @@ function hook(formId,msgId,ok,subject){
     if(!$('f-slot').value){m.textContent='Please choose a '+(f.elements.delivery.value==='Delivery'?'delivery':'pick up')+' time.';scrollToCenter($('time-pick'));return;}
     if(k<1){m.textContent='Please tap at least one ceramic piece above.';scrollToCenter($('kit-thumbs'));return;}
     if(nCols<1||nCols>10*k){m.textContent=nCols<1?'Please choose at least one colour. Tap them above.':'You can choose up to '+(10*k)+' colours for '+k+(k>1?' kits':' kit')+' ('+nCols+' chosen).';scrollToCenter($('kit-colours'));return;}
+    /* Unique email subject per order, so Gmail doesn't group them. Netlify fills in the ID */
+    f.elements.subject.value='New kit order: '+(f.elements.name.value.trim()+' '+f.elements.surname.value.trim()).trim()+' (%{submissionId})';
     var body=new URLSearchParams(new FormData(f)).toString();
     if(!CHECKOUT.enabled){
       btn.disabled=true;btn.textContent='Sending...';m.textContent='';
