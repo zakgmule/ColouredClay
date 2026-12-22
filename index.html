@@ -1227,6 +1227,9 @@ var EVENTS = [
 /* Stripe Checkout for take-home kits. Payment is created on the server
    (netlify/functions/create-checkout-session.mjs) so no keys or amounts live in this page. */
 /* Phase 2: set enabled to true to send "Confirm Order" straight to Stripe Checkout instead of the confirmation modal. */
+/* SECURITY: prices and totals worked out in this page (the hidden total, ceramics, gift-boxes, extra-colours fields
+   and the "total" sent to the checkout endpoint) can be edited by the customer before sending. Never charge from them.
+   The payment link, or the Stripe function, must look up every price itself from the items and quantities ordered. */
 /* Ceramics that are out of stock. Use the name exactly as it shows under the photo; remove it when back in stock. */
 var SOLD_OUT = ["Shell"];
 var CHECKOUT = { enabled: false, endpoint: "/api/create-checkout-session" };
