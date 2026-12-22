@@ -1,0 +1,16 @@
+# Security headers for every page (Netlify reads this file on deploy).
+#
+# Content-Security-Policy is in REPORT-ONLY mode: browsers only log what it would block
+# (DevTools > Console) and block nothing. Once the console stays clean on the live site,
+# rename the header to Content-Security-Policy to switch it on.
+#
+# X-Frame-Options SAMEORIGIN: other websites can't show this site inside a frame;
+# the site's own pages still can.
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), payment=(), interest-cohort=()
+  X-Frame-Options: SAMEORIGIN
+  Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; font-src 'self' data:; img-src 'self' data: blob:; connect-src 'self'; form-action 'self'; frame-ancestors 'self'; base-uri 'self'; object-src 'none'

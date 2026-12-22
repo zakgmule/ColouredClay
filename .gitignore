@@ -1,0 +1,15 @@
+# Local Netlify folder
+.netlify
+
+# Secrets: never commit these (this repo is public)
+.env
+.env.*
+!.env.example
+*token*.txt
+*.pem
+*.key
+
+# Tools and OS clutter
+node_modules/
+.DS_Store
+Thumbs.db
